@@ -5,6 +5,7 @@
     ./hardware-configuration.nix
     ./modules/boot.nix
     ./modules/desktop.nix
+    ./modules/flatpak.nix
     ./modules/networking.nix
     ./modules/packages.nix
   ];

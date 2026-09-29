@@ -3,6 +3,10 @@
 {
   environment.systemPackages = with pkgs; [
     firefox
+
+    neofetch
+    fastfetch
+    fetch
     zen-browser
 
     vscodium

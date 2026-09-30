@@ -5,11 +5,12 @@ A separate, modular NixOS configuration for my laptop.
 ## Goals
 
 - KDE Plasma 6 remains installed as the primary full desktop environment
-- Hyprland is also available as a Wayland compositor, launched through UWSM
-- Noctalia Shell provides the shell UI for a Hyprland session
+- Hyprland is also available as a Wayland compositor, with Noctalia Shell
 - IBM Plex, Inter, JetBrains Mono, and Noto fonts
 - Flakes for reproducible system builds
 - Flatpak enabled for additional desktop applications
+- VLC for media playback, LibreOffice for productivity, and Zoom for meetings
+- Proton VPN, Proton Mail & Calendar, Proton Mail Bridge, Proton Pass, and Proton Authenticator packages
 - Separate Nix modules for desktop, boot, networking, fonts, and development tools
 - Validate hardware compatibility on the actual laptop before adding device-specific settings
 
@@ -24,10 +25,14 @@ The hardware configuration is intentionally not checked in yet: it must be gener
 
 ## Starting Noctalia in Hyprland
 
-Noctalia is installed through its flake package. To launch it automatically in your Hyprland session, add this to `~/.config/hypr/hyprland.conf`:
+Noctalia is enabled through its NixOS module. To launch it automatically in your Hyprland session, add this to `~/.config/hypr/hyprland.conf` if needed:
 
 ```ini
 exec-once = noctalia-shell
 ```
 
 KDE Plasma remains available from SDDM; enabling Hyprland does not replace or remove Plasma.
+
+## Proton notes
+
+The configuration installs Proton VPN, Proton Mail & Calendar, Proton Mail Bridge, Proton Pass, and Proton Authenticator where available in nixpkgs. You'll still need to sign in and configure the apps after installation. Proton Mail Bridge is for connecting a desktop mail client to Proton Mail. Proton Drive does not currently have an official native Linux desktop sync client in this package list; use its web app for Drive access.

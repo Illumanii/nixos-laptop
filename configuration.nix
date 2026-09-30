@@ -6,6 +6,8 @@
     ./modules/boot.nix
     ./modules/desktop.nix
     ./modules/flatpak.nix
+    ./modules/fonts.nix
+    ./modules/hyprland.nix
     ./modules/networking.nix
     ./modules/packages.nix
   ];

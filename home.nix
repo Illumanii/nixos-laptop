@@ -13,8 +13,19 @@
     enable = true;
     info = [
       "os"
+      "host"
       "kernel"
       "uptime"
+      "packages"
+      "shell"
+      "display"
+      "wm"
+      "terminal"
+      "cpu"
+      "gpu"
+      "memory"
+      "disk"
+      "battery"
     ];
   };
 }

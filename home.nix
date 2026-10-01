@@ -11,7 +11,6 @@
 
   programs.fetch = {
     enable = true;
-    labelColor = "red";
     info = [
       "os"
       "kernel"

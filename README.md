@@ -4,6 +4,7 @@ A separate, modular NixOS configuration for my laptop.
 
 ## Goals
 
+- Install NixOS using the graphical installer, then configure the desktop from a terminal
 - KDE Plasma 6 remains installed as the primary full desktop environment
 - Hyprland is also available as a Wayland compositor, with Noctalia Shell
 - IBM Plex, Inter, JetBrains Mono, and Noto fonts
@@ -14,28 +15,76 @@ A separate, modular NixOS configuration for my laptop.
 - Proton VPN, Proton Mail & Calendar, Proton Mail Bridge, Proton Pass, and Proton Authenticator packages
 - Separate Nix modules for desktop, boot, networking, fonts, and development tools
 
-## Initial setup
+## Installation workflow
 
-1. Install NixOS on the laptop and generate its hardware configuration.
-2. Copy the generated `/etc/nixos/hardware-configuration.nix` into this repository's root.
-3. Review the bootloader and filesystem settings for the actual installation before rebuilding.
-4. Run `nix flake check` and evaluate the intended NixOS configuration before switching.
+The intended workflow is: **graphical installer → minimal terminal-only NixOS → apply this configuration → reboot into the configured desktop.**
 
-The hardware configuration is intentionally not checked in yet: it must be generated on the target laptop. Never commit disk-encryption keys, passwords, private keys, or other secrets.
+### 1. Install base NixOS graphically
+
+1. Boot the official NixOS graphical installer USB.
+2. Use the graphical installer to partition the drive and install NixOS.
+3. Select **No desktop environment** (or the equivalent minimal option) so the initial system boots to a terminal rather than installing a desktop you don't plan to use.
+4. Create the user `imani` during installation to match this configuration.
+5. Finish installation and reboot into the newly installed system.
+
+### 2. Connect to the internet and get this repository
+
+Log in at the terminal. Make sure networking works, then clone the configuration:
+
+```bash
+git clone https://github.com/Illumanii/nixos-laptop.git
+cd nixos-laptop
+```
+
+If Git is not available in the installed system, use the NixOS live USB environment or temporarily make Git available with `nix shell nixpkgs#git`.
+
+### 3. Add the machine's hardware configuration
+
+The graphical installer generates a hardware-specific file at `/etc/nixos/hardware-configuration.nix`. Copy it into this repository's root, because `configuration.nix` imports it:
+
+```bash
+cp /etc/nixos/hardware-configuration.nix ./hardware-configuration.nix
+```
+
+Review `modules/boot.nix` and the generated hardware configuration before rebuilding. This repository currently enables systemd-boot with EFI variables, so verify the laptop uses a compatible UEFI setup. Keep the generated filesystem and swap settings appropriate for the actual installation.
+
+Nix flakes need the copied hardware file to be tracked by Git when building from a Git checkout. Stage it locally (do not commit or push machine-specific configuration unless you intend to):
+
+```bash
+git add hardware-configuration.nix
+```
+
+Never publish disk-encryption details, secrets, passwords, or private keys.
+
+### 4. Build and apply the configuration
+
+From the repository directory, build first to catch configuration errors without switching:
+
+```bash
+sudo nixos-rebuild build --flake "$PWD#nixos-laptop"
+```
+
+If the build succeeds, activate the configuration:
+
+```bash
+sudo nixos-rebuild switch --flake "$PWD#nixos-laptop"
+```
+
+This applies the configuration from GitHub locally: KDE Plasma, Hyprland, Noctalia, fonts, applications, Flatpak, and the Home Manager setup for Fetch. It does not push your local hardware file to GitHub.
+
+### 5. Reboot and log in
+
+Once the switch completes, reboot:
+
+```bash
+sudo reboot
+```
+
+At the login screen, choose KDE Plasma or Hyprland as your session. Noctalia is enabled through its NixOS module; if its shell does not start automatically in Hyprland, check the Noctalia documentation and the session setup.
 
 ## Fetch
 
 The flake uses the upstream `areofyl-fetch` input and imports its Home Manager module in `home.nix`. Fetch is configured for the `imani` user and displays OS, host, kernel, uptime, package count, shell, display, window manager, terminal, CPU, GPU, memory, disk, and battery information. The label color is left at the module default. Home Manager manages the config file under `~/.config/fetch/config`.
-
-## Starting Noctalia in Hyprland
-
-Noctalia is enabled through its NixOS module. To launch it automatically in your Hyprland session, add this to `~/.config/hypr/hyprland.conf` if needed:
-
-```ini
-exec-once = noctalia-shell
-```
-
-KDE Plasma remains available from SDDM; enabling Hyprland does not replace or remove Plasma.
 
 ## Proton notes
 

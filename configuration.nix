@@ -1,4 +1,4 @@
-{ config, pkgs, ... }:
+{ config, pkgs, inputs, ... }:
 
 {
   imports = [
@@ -27,6 +27,13 @@
       "networkmanager"
       "wheel"
     ];
+  };
+
+  home-manager = {
+    useGlobalPkgs = true;
+    useUserPackages = true;
+    extraSpecialArgs = { inherit inputs; };
+    users.imani = import ./home.nix;
   };
 
   environment.systemPackages = with pkgs; [

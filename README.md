@@ -36,7 +36,7 @@ git clone https://github.com/Illumanii/nixos-laptop.git
 cd nixos-laptop
 ```
 
-If Git is not available in the installed system, use the NixOS live USB environment or temporarily make Git available with `nix shell nixpkgs#git`.
+If Git is not available in the installed system, use the NixOS live USB environment or temporarily make Git available with `nix --extra-experimental-features 'nix-command flakes' shell nixpkgs#git`.
 
 ### 3. Add the machine's hardware configuration
 

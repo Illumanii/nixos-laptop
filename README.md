@@ -8,7 +8,7 @@ A separate, modular NixOS configuration for my laptop.
 - Hyprland is also available as a Wayland compositor, with Noctalia Shell
 - IBM Plex, Inter, JetBrains Mono, and Noto fonts
 - Flakes for reproducible system builds
-- Home Manager configures [areofyl/fetch](https://github.com/areofyl/fetch) with a red label color and OS, kernel, and uptime fields
+- Home Manager configures [areofyl/fetch](https://github.com/areofyl/fetch) with useful hardware, desktop, and system information
 - Flatpak enabled for additional desktop applications
 - VLC for media playback, LibreOffice for productivity, and Zoom for meetings
 - Proton VPN, Proton Mail & Calendar, Proton Mail Bridge, Proton Pass, and Proton Authenticator packages
@@ -25,7 +25,7 @@ The hardware configuration is intentionally not checked in yet: it must be gener
 
 ## Fetch
 
-The flake uses the upstream `areofyl-fetch` input and imports its Home Manager module in `home.nix`. Fetch is installed and configured for the `imani` user, with red labels and the OS, kernel, and uptime fields enabled. Home Manager manages the config file under `~/.config/fetch/config`.
+The flake uses the upstream `areofyl-fetch` input and imports its Home Manager module in `home.nix`. Fetch is configured for the `imani` user and displays OS, host, kernel, uptime, package count, shell, display, window manager, terminal, CPU, GPU, memory, disk, and battery information. The label color is left at the module default. Home Manager manages the config file under `~/.config/fetch/config`.
 
 ## Starting Noctalia in Hyprland
 

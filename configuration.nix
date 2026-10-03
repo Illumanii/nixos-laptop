@@ -10,6 +10,7 @@
     ./modules/hyprland.nix
     ./modules/networking.nix
     ./modules/packages.nix
+    ./modules/wayland.nix
   ];
 
   networking.hostName = "nixos-laptop";

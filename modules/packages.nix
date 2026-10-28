@@ -11,10 +11,6 @@
     obs-studio
     krita
 
-    # Hyprland bar and application launcher
-    waybar
-    rofi-wayland
-
     # Media, productivity, and meetings
     vlc
     libreoffice-qt

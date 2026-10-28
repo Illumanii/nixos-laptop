@@ -3,7 +3,7 @@
 {
   environment.systemPackages = with pkgs; [
     fastfetch
-    zen-browser
+    librewolf
 
     vscodium
     kitty

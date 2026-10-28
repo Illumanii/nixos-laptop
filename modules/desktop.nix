@@ -1,15 +1,13 @@
-{ pkgs, ... }:
+{ ... }:
 
 {
-  services.xserver.enable = true;
-
+  # SDDM provides a graphical login screen for Hyprland.
   services.displayManager.sddm = {
     enable = true;
     wayland.enable = true;
   };
 
-  services.desktopManager.plasma6.enable = true;
-
+  # Audio services used by the Wayland session.
   services.pipewire = {
     enable = true;
     alsa.enable = true;
@@ -18,9 +16,4 @@
   };
 
   security.rtkit.enable = true;
-
-  environment.systemPackages = with pkgs; [
-    kdePackages.kate
-    kdePackages.konsole
-  ];
 }

@@ -7,7 +7,7 @@
     ./modules/desktop.nix
     ./modules/flatpak.nix
     ./modules/fonts.nix
-    ./modules/hyprland.nix
+    ./programs/hyprland.nix
     ./modules/networking.nix
     ./modules/packages.nix
     ./modules/wayland.nix

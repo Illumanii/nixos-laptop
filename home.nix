@@ -9,22 +9,19 @@
   home.homeDirectory = "/home/imani";
   home.stateVersion = "26.05";
 
-  # CozyShell: our own pastel Quickshell desktop shell.
-  home.packages = with pkgs; [
-    quickshell
-  ];
+  # Waybar and Rofi configs adapted from the Pinepuccin rice.
+  xdg.configFile."waybar".source = ./dotfiles/waybar;
+  xdg.configFile."rofi".source = ./dotfiles/rofi;
 
-  xdg.configFile."quickshell".source = ./dotfiles/quickshell;
-
-  systemd.user.services.quickshell = {
+  systemd.user.services.waybar = {
     Unit = {
-      Description = "CozyShell Quickshell desktop";
+      Description = "Waybar status bar";
       PartOf = [ "graphical-session.target" ];
       After = [ "graphical-session.target" ];
     };
 
     Service = {
-      ExecStart = "${pkgs.quickshell}/bin/qs -c ${config.xdg.configHome}/quickshell/shell.qml";
+      ExecStart = "${pkgs.waybar}/bin/waybar";
       Restart = "on-failure";
       RestartSec = 2;
     };

@@ -6,7 +6,7 @@ A separate, modular NixOS configuration for my laptop.
 
 - Install NixOS using the graphical installer, then configure the desktop from a terminal
 - KDE Plasma 6 remains installed as the primary full desktop environment
-- Hyprland is also available as a Wayland compositor, with Noctalia Shell
+- Hyprland is also available as a Wayland compositor, with a custom pastel Quickshell setup (CozyShell)
 - IBM Plex, Inter, JetBrains Mono, and Noto fonts
 - Flakes for reproducible system builds
 - Home Manager configures [areofyl/fetch](https://github.com/areofyl/fetch) with useful hardware, desktop, and system information
@@ -70,7 +70,7 @@ If the build succeeds, activate the configuration:
 sudo nixos-rebuild switch --flake "$PWD#nixos-laptop"
 ```
 
-This applies the configuration from GitHub locally: KDE Plasma, Hyprland, Noctalia, fonts, applications, Flatpak, and the Home Manager setup for Fetch. It does not push your local hardware file to GitHub.
+This applies the configuration from GitHub locally: KDE Plasma, Hyprland, CozyShell (Quickshell), fonts, applications, Flatpak, and the Home Manager setup for Fetch. It does not push your local hardware file to GitHub.
 
 ### 5. Reboot and log in
 
@@ -89,3 +89,10 @@ The flake uses the upstream `areofyl-fetch` input and imports its Home Manager m
 ## Proton notes
 
 The configuration installs Proton VPN, Proton Mail & Calendar, Proton Mail Bridge, Proton Pass, and Proton Authenticator where available in nixpkgs. You'll still need to sign in and configure the apps after installation. Proton Mail Bridge is for connecting a desktop mail client to Proton Mail. Proton Drive does not currently have an official native Linux desktop sync client in this package list; use its web app for Drive access.
+
+
+## CozyShell
+
+CozyShell is the custom Quickshell setup in `dotfiles/quickshell`. It starts with a rounded Catppuccin-inspired bar using warm dark surfaces, lavender and pink accents, and a small clock. The palette lives in `Theme.qml` so later widgets can share the same colors.
+
+Quickshell is installed and managed by Home Manager. Its user service starts with `graphical-session.target` during a Wayland session. This is an initial foundation; workspace controls, the system tray, launcher popup, notifications, and control center can be added as separate QML components.

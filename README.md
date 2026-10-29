@@ -1,117 +1,137 @@
 # nixos-laptop
 
-A separate, modular NixOS configuration for my laptop.
+A modular, flake-based NixOS configuration for my laptop.
 
-## Goals
+## Features
 
-- Install NixOS using the graphical installer, then configure the desktop from a terminal
-- KDE Plasma 6 remains installed as the primary full desktop environment
-- Hyprland is also available as a Wayland compositor, with a Pinepuccin-inspired Waybar and Rofi setup
-- IBM Plex, Inter, JetBrains Mono, and Noto fonts
-- Flakes for reproducible system builds
-- Home Manager configures [areofyl/fetch](https://github.com/areofyl/fetch) with useful hardware, desktop, and system information
-- Flatpak enabled for additional desktop applications
-- VLC for media playback, LibreOffice for productivity, and Zoom for meetings
-- Proton VPN, Proton Mail & Calendar, Proton Mail Bridge, Proton Pass, and Proton Authenticator packages
-- Separate Nix modules for desktop, boot, networking, fonts, and development tools
+- KDE Plasma 6 as the primary desktop environment
+- Hyprland as an additional Wayland compositor
+- Pinepuccin-inspired Waybar and Rofi configuration
+- Home Manager for user-level configuration
+- Areofyl Fetch system information
+- Flatpak support
+- Development tools, media and productivity applications
+- Proton desktop applications available in nixpkgs
+- Fish shell helpers for rebuilding and managing the configuration
+- Modular NixOS files for boot, desktop, fonts, networking, packages, and Wayland
 
-## Installation workflow
+## Repository layout
 
-The intended workflow is: **graphical installer → minimal terminal-only NixOS → apply this configuration → reboot into the configured desktop.**
+- `flake.nix` — flake inputs and the `nixos-laptop` system definition
+- `configuration.nix` — main NixOS configuration and module imports
+- `hardware-configuration.nix` — generated per-machine hardware settings; add this locally after installation
+- `modules/` — modular system configuration
+- `programs/` — program-specific system configuration
+- `home.nix` — Home Manager user configuration
+- `dotfiles/` — Waybar, Rofi, and Fish configuration
+- `main.sh` — main setup entry point
+- `setup.sh` — installs Fish helpers and backs up the previous system configuration
 
-### 1. Install base NixOS graphically
+## Installation
+
+The intended workflow is **graphical installer → minimal NixOS install → clone this repository → add hardware configuration → build → switch**.
+
+### 1. Install base NixOS
 
 1. Boot the official NixOS graphical installer USB.
-2. Use the graphical installer to partition the drive and install NixOS.
-3. Select **No desktop environment** (or the equivalent minimal option) so the initial system boots to a terminal rather than installing a desktop you don't plan to use.
-4. Create the user `imani` during installation to match this configuration.
-5. Finish installation and reboot into the newly installed system.
+2. Use the installer to partition the disk and install NixOS.
+3. Choose a minimal or no-desktop installation option if available.
+4. Create the user `imani` to match this configuration.
+5. Reboot into the installed system and make sure networking works.
 
-### 2. Connect to the internet and get this repository
+The configuration expects an x86_64 Linux system and currently configures the hostname as `nixos-laptop`.
 
-Log in at the terminal. Make sure networking works, then clone the configuration:
+### 2. Clone the repository
+
+Clone it directly to `~/nixconfig`, which is the path used by the Fish helper functions:
 
 ```bash
-git clone https://github.com/Illumanii/nixos-laptop.git
-cd nixos-laptop
+git clone https://github.com/Illumanii/nixos-laptop.git ~/nixconfig
+cd ~/nixconfig
 ```
 
-If Git is not available in the installed system, use the NixOS live USB environment or temporarily make Git available with `nix --extra-experimental-features 'nix-command flakes' shell nixpkgs#git`.
-
-### 3. Add the machine's hardware configuration
-
-The graphical installer generates a hardware-specific file at `/etc/nixos/hardware-configuration.nix`. Copy it into this repository's root, because `configuration.nix` imports it:
+If Git is unavailable, you can temporarily make it available with:
 
 ```bash
-cp /etc/nixos/hardware-configuration.nix ./hardware-configuration.nix
+nix --extra-experimental-features 'nix-command flakes' shell nixpkgs#git
 ```
 
-Review `modules/boot.nix` and the generated hardware configuration before rebuilding. This repository currently enables systemd-boot with EFI variables, so verify the laptop uses a compatible UEFI setup. Keep the generated filesystem and swap settings appropriate for the actual installation.
+### 3. Run setup
 
-Nix flakes need the copied hardware file to be tracked by Git when building from a Git checkout. Stage it locally (do not commit or push machine-specific configuration unless you intend to):
+Run the main setup entry point:
 
 ```bash
+cd ~/nixconfig
+bash main.sh
+```
+
+`main.sh` creates the user configuration directories, runs `setup.sh`, installs the Fish helper functions, and backs up existing system configuration files. It does not replace `.bashrc`; the helpers are for Fish.
+
+The setup script preserves existing backups and stores backups outside the Git repository in:
+
+```text
+~/.local/share/nixconfig-backups/
+```
+
+It does not automatically rebuild NixOS or modify your repository's Git history.
+
+### 4. Add the machine-specific hardware configuration
+
+The NixOS installer generates `/etc/nixos/hardware-configuration.nix`. Copy it into the repository root:
+
+```bash
+cp /etc/nixos/hardware-configuration.nix ~/nixconfig/hardware-configuration.nix
+cd ~/nixconfig
 git add hardware-configuration.nix
 ```
 
-Never publish disk-encryption details, secrets, passwords, or private keys.
+The file is machine-specific. Review it and make sure the filesystem, swap, and device settings match this installation. Do not commit or push it to a public repository unless you have checked it and intentionally want to publish it. Never publish secrets, passwords, private keys, or disk-encryption credentials.
 
-### 4. Build and apply the configuration
+The flake needs this file to be included in the local Git checkout for Nix to evaluate the configuration. Staging it with `git add` makes it visible to the flake without requiring a commit.
 
-From the repository directory, build first to catch configuration errors without switching:
+### 5. Build, then switch
 
-```bash
-sudo nixos-rebuild build --flake "$PWD#nixos-laptop"
+Start by building without activating the new system:
+
+```fish
+nrb
 ```
 
-If the build succeeds, activate the configuration:
+This runs `sudo nixos-rebuild build --flake ~/nixconfig#nixos-laptop`.
 
-```bash
-sudo nixos-rebuild switch --flake "$PWD#nixos-laptop"
+If the build succeeds and you've reviewed the configuration, activate it:
+
+```fish
+nrs
 ```
 
-This applies the configuration from GitHub locally: KDE Plasma, Hyprland, Waybar, Rofi, fonts, applications, Flatpak, and the Home Manager setup for Fetch. It does not push your local hardware file to GitHub.
+You can also use the explicit commands from any shell:
 
-### 5. Reboot and log in
+```bash
+sudo nixos-rebuild build --flake "$HOME/nixconfig#nixos-laptop"
+sudo nixos-rebuild switch --flake "$HOME/nixconfig#nixos-laptop"
+```
 
-Once the switch completes, reboot:
+After a successful switch, reboot if needed:
 
 ```bash
 sudo reboot
 ```
 
-At the login screen, choose KDE Plasma or Hyprland as your session. Waybar is started as a Home Manager user service when the graphical session starts. Rofi is available as the application launcher with `rofi -show drun`.
-
-## Waybar and Rofi
-
-The configs in `dotfiles/waybar` and `dotfiles/rofi` adapt the dark purple, cyan, and lavender look of [pinepuccin-rice](https://github.com/Zeibytes/pinepuccin-rice) to this NixOS setup. They avoid the rice's machine-specific wallpaper path, hard-coded Intel backlight device, and missing custom launcher/power modules. The Rofi theme is self-contained rather than depending on an external theme file.
-
-## Fetch
-
-The flake uses the upstream `areofyl-fetch` input and imports its Home Manager module in `home.nix`. Fetch is configured for the `imani` user and displays OS, host, kernel, uptime, package count, shell, display, window manager, terminal, CPU, GPU, memory, disk, and battery information. The label color is left at the module default. Home Manager manages the config file under `~/.config/fetch/config`.
-
-## Proton notes
-
-The configuration installs Proton VPN, Proton Mail & Calendar, Proton Mail Bridge, Proton Pass, and Proton Authenticator where available in nixpkgs. You'll still need to sign in and configure the apps after installation. Proton Mail Bridge is for connecting a desktop mail client to Proton Mail. Proton Drive does not currently have an official native Linux desktop sync client in this package list; use its web app for Drive access.
+At the login screen, select KDE Plasma or Hyprland. Waybar is configured to start as a Home Manager user service during the graphical session. Rofi can be opened with `rofi -show drun`.
 
 ## Fish terminal helpers
 
-After cloning this repository to `~/nixconfig`, run the setup script:
+The functions are installed to `~/.config/fish/conf.d/nixconfig.fish`. Open a new Fish shell, or load them in the current shell:
 
-```bash
-git clone https://github.com/Illumanii/nixos-laptop.git ~/nixconfig
-cd ~/nixconfig
-bash setup.sh
+```fish
+source ~/.config/fish/conf.d/nixconfig.fish
 ```
-
-The script installs Fish functions into `~/.config/fish/conf.d/nixconfig.fish` and backs up any existing `/etc/nixos/configuration.nix` and `hardware-configuration.nix` to `~/.local/share/nixconfig-backups/`. Existing backups are never overwritten. The backups stay outside the Git repository.
-
-Open a new Fish shell (or run `source ~/.config/fish/conf.d/nixconfig.fish`) to use:
 
 | Function | Action |
 | --- | --- |
 | `nxc` | Change to `~/nixconfig` |
-| `nrs` | Rebuild and switch using `~/nixconfig#nixos-laptop` |
+| `nrs` | Rebuild and switch using the `nixos-laptop` flake |
 | `nrb` | Build without activating |
 | `nrt` | Test the configuration for the current boot |
 | `nfu` | Update flake inputs |
@@ -120,13 +140,23 @@ Open a new Fish shell (or run `source ~/.config/fish/conf.d/nixconfig.fish`) to 
 | `ngd` | Show Git diff |
 | `ngl` | Show the latest 10 commits |
 
-Before the first rebuild, copy the machine-generated hardware file into the repository and stage it locally:
+The helpers do not automatically commit or push changes. Review your Git diff and the effects of flake updates before rebuilding.
 
-```bash
-cp /etc/nixos/hardware-configuration.nix ~/nixconfig/hardware-configuration.nix
-cd ~/nixconfig
-git add hardware-configuration.nix
-nrb
-```
+## Waybar and Rofi
 
-Review the file and ensure it matches the actual machine. Do not commit or push machine-specific hardware details unless you intentionally want them public. The helpers do not automatically commit, push, or update your configuration.
+The configs in `dotfiles/waybar` and `dotfiles/rofi` adapt the dark purple, cyan, and lavender look of [pinepuccin-rice](https://github.com/Zeibytes/pinepuccin-rice) to this NixOS setup. They avoid machine-specific wallpaper paths, a hard-coded Intel backlight device, and missing custom launcher or power modules. The Rofi theme is self-contained.
+
+## Fetch
+
+The flake uses the upstream [areofyl/fetch](https://github.com/areofyl/fetch) input and imports its Home Manager module in `home.nix`. Fetch is configured for the `imani` user and displays OS, host, kernel, uptime, package count, shell, display, window manager, terminal, CPU, GPU, memory, disk, and battery information. Home Manager manages its configuration under `~/.config/fetch/config`.
+
+## Proton applications
+
+The configuration includes Proton VPN, Proton Mail desktop, Proton Mail Bridge GUI, Proton Pass, and Proton Authenticator where available in nixpkgs. Sign in and configure these applications after installation. Proton Mail Bridge connects a compatible desktop mail client to Proton Mail. This configuration does not provide a native Proton Drive sync client.
+
+## Safety notes
+
+- Build with `nrb` before switching with `nrs`.
+- Inspect changes after updating flake inputs with `nfu`.
+- Keep hardware-specific files and secrets private unless you've deliberately reviewed them for publication.
+- Backups are stored outside this repository and existing backup files are not overwritten.

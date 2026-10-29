@@ -101,7 +101,7 @@ After cloning this repository to `~/nixconfig`, run the setup script:
 ```bash
 git clone https://github.com/Illumanii/nixos-laptop.git ~/nixconfig
 cd ~/nixconfig
-./setup.sh
+bash setup.sh
 ```
 
 The script installs Fish functions into `~/.config/fish/conf.d/nixconfig.fish` and backs up any existing `/etc/nixos/configuration.nix` and `hardware-configuration.nix` to `~/.local/share/nixconfig-backups/`. Existing backups are never overwritten. The backups stay outside the Git repository.

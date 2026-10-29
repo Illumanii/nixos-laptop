@@ -7,7 +7,7 @@
     xwayland.enable = true;
   };
 
-  # Keep a lightweight launcher available; CozyShell is the bar/shell.
+  # Application launcher; the rice uses Rofi for its drun menu.
   environment.systemPackages = with pkgs; [
     rofi-wayland
   ];

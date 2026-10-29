@@ -1,0 +1,99 @@
+* {
+  font-family: "JetBrains Mono", monospace;
+  font-weight: 600;
+  font-size: 12px;
+  color: #e0def4;
+  min-height: 0;
+}
+
+window#waybar {
+  background: transparent;
+}
+
+window#waybar > box {
+  background: #160429;
+  border: 1px solid #3b3155;
+  border-radius: 12px;
+  padding: 4px 8px;
+}
+
+#workspaces,
+#mpris,
+#tray,
+#wireplumber,
+#backlight,
+#battery,
+#clock {
+  background: #24123b;
+  border: 1px solid #35234f;
+  border-radius: 9px;
+  margin: 2px 3px;
+  padding: 3px 10px;
+}
+
+#workspaces {
+  padding: 2px 4px;
+}
+
+#workspaces button {
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: 7px;
+  padding: 2px 8px;
+  margin: 0 2px;
+  color: #b8b5d1;
+  box-shadow: none;
+}
+
+#workspaces button.active {
+  background: #3b4f76;
+  border-color: #74c7ec;
+  color: #e0def4;
+}
+
+#workspaces button:hover {
+  background: #35234f;
+  border-color: #cba6f7;
+}
+
+#workspaces button.urgent {
+  background: #6e2848;
+  color: #f5c2e7;
+}
+
+#mpris {
+  color: #cba6f7;
+}
+
+#wireplumber {
+  color: #74c7ec;
+}
+
+#battery.warning {
+  color: #f6c177;
+  border-color: #f6c177;
+}
+
+#battery.critical {
+  color: #eb6f92;
+  border-color: #eb6f92;
+}
+
+#battery.charging,
+#battery.plugged {
+  color: #a6e3a1;
+}
+
+#clock {
+  color: #f5c2e7;
+}
+
+tooltip {
+  background: #160429;
+  border: 1px solid #74c7ec;
+  border-radius: 8px;
+}
+
+tooltip label {
+  color: #e0def4;
+}

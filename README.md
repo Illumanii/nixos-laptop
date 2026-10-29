@@ -93,3 +93,40 @@ The flake uses the upstream `areofyl-fetch` input and imports its Home Manager m
 ## Proton notes
 
 The configuration installs Proton VPN, Proton Mail & Calendar, Proton Mail Bridge, Proton Pass, and Proton Authenticator where available in nixpkgs. You'll still need to sign in and configure the apps after installation. Proton Mail Bridge is for connecting a desktop mail client to Proton Mail. Proton Drive does not currently have an official native Linux desktop sync client in this package list; use its web app for Drive access.
+
+## Fish terminal helpers
+
+After cloning this repository to `~/nixconfig`, run the setup script:
+
+```bash
+git clone https://github.com/Illumanii/nixos-laptop.git ~/nixconfig
+cd ~/nixconfig
+./setup.sh
+```
+
+The script installs Fish functions into `~/.config/fish/conf.d/nixconfig.fish` and backs up any existing `/etc/nixos/configuration.nix` and `hardware-configuration.nix` to `~/.local/share/nixconfig-backups/`. Existing backups are never overwritten. The backups stay outside the Git repository.
+
+Open a new Fish shell (or run `source ~/.config/fish/conf.d/nixconfig.fish`) to use:
+
+| Function | Action |
+| --- | --- |
+| `nxc` | Change to `~/nixconfig` |
+| `nrs` | Rebuild and switch using `~/nixconfig#nixos-laptop` |
+| `nrb` | Build without activating |
+| `nrt` | Test the configuration for the current boot |
+| `nfu` | Update flake inputs |
+| `nfc` | Run flake checks |
+| `ngs` | Show Git status |
+| `ngd` | Show Git diff |
+| `ngl` | Show the latest 10 commits |
+
+Before the first rebuild, copy the machine-generated hardware file into the repository and stage it locally:
+
+```bash
+cp /etc/nixos/hardware-configuration.nix ~/nixconfig/hardware-configuration.nix
+cd ~/nixconfig
+git add hardware-configuration.nix
+nrb
+```
+
+Review the file and ensure it matches the actual machine. Do not commit or push machine-specific hardware details unless you intentionally want them public. The helpers do not automatically commit, push, or update your configuration.

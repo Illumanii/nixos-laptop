@@ -4,8 +4,9 @@ A modular, flake-based NixOS configuration for my laptop.
 
 ## Features
 
-- KDE Plasma 6 as the primary desktop environment
-- Hyprland as an additional Wayland compositor
+- Hyprland as the primary Wayland compositor
+- SDDM as the graphical login manager
+- Quickshell available as the desktop-shell framework
 - Pinepuccin-inspired Waybar and Rofi configuration
 - Home Manager for user-level configuration
 - Areofyl Fetch system information
@@ -118,7 +119,7 @@ After a successful switch, reboot if needed:
 sudo reboot
 ```
 
-At the login screen, select KDE Plasma or Hyprland. Waybar is configured to start as a Home Manager user service during the graphical session. Rofi can be opened with `rofi -show drun`.
+SDDM is configured as the login manager. Select the Hyprland session at the login screen. Hyprland is enabled with UWSM and XWayland support. Waybar is currently configured to start as a Home Manager user service; Quickshell is installed and available for the desktop-shell configuration. Rofi can be opened with `rofi -show drun`.
 
 ## Fish terminal helpers
 
@@ -142,9 +143,11 @@ source ~/.config/fish/conf.d/nixconfig.fish
 
 The helpers do not automatically commit or push changes. Review your Git diff and the effects of flake updates before rebuilding.
 
-## Waybar and Rofi
+## Waybar, Rofi, and Quickshell
 
 The configs in `dotfiles/waybar` and `dotfiles/rofi` adapt the dark purple, cyan, and lavender look of [pinepuccin-rice](https://github.com/Zeibytes/pinepuccin-rice) to this NixOS setup. They avoid machine-specific wallpaper paths, a hard-coded Intel backlight device, and missing custom launcher or power modules. The Rofi theme is self-contained.
+
+Quickshell is installed system-wide and is available for building a QML-based desktop shell for Hyprland. The existing Waybar and Rofi setup remains in place while the Quickshell configuration is developed.
 
 ## Fetch
 

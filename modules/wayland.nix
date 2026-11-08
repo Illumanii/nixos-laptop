@@ -1,8 +1,9 @@
 { pkgs, ... }:
 
 {
-  # Wayland bars and application launchers.
+  # Wayland bars, desktop shell, and application launchers.
   environment.systemPackages = with pkgs; [
+    quickshell
     (waybar.overrideAttrs (oldAttrs: {
       mesonFlags = (oldAttrs.mesonFlags or [ ]) ++ [ "-Dexperimental=true" ];
     }))

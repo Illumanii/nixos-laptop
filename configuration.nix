@@ -20,7 +20,7 @@
   };
 
   # Localization
-  time.timeZone = "America/New_York";
+  time.timeZone = "America/St_Lucia";
 
   i18n = {
     defaultLocale = "en_US.UTF-8";

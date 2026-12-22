@@ -9,7 +9,7 @@
 
   # Application launcher; the rice uses Rofi for its drun menu.
   environment.systemPackages = with pkgs; [
-    rofi-wayland
+    rofi
   ];
 
   environment.sessionVariables.NIXOS_OZONE_WL = "1";

@@ -28,5 +28,11 @@
     htop
     unzip
     zip
+
+    gcc
+    clang
+    clang-tools
+    cmake
+    ninja
   ];
 }

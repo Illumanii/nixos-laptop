@@ -9,11 +9,13 @@
     }))
     eww
 
-    rofi-wayland
+    rofi
     wofi
     bemenu
     fuzzel
     tofi
+    
+    quickshell
   ];
 
   # Desktop portals for Wayland applications.

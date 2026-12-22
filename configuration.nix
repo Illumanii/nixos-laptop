@@ -60,7 +60,7 @@
   environment.sessionVariables.NIXOS_OZONE_WL = "1";
 
   # Hardware and peripherals
-  services.flatpak.enable = true
+  services.flatpak.enable = true;
 
   services.printing.enable = true;
 

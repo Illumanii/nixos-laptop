@@ -1,4 +1,3 @@
-
 { config, pkgs, ... }:
 
 {
@@ -82,60 +81,13 @@
       "networkmanager"
       "wheel"
     ];
-
-    packages = with pkgs; [
-      kdePackages.kate
-    ];
   };
 
-  # Programs
+  # System-level programs
   programs = {
     firefox.enable = true;
     fish.enable = true;
   };
-
-  # System packages
-  environment.systemPackages = with pkgs; [
-    # Development
-    gcc
-    clang
-    clang-tools
-    git
-    gnumake
-    cmake
-    ninja
-    gdb
-
-    # Editors and terminals
-    vim
-    neovim
-    kitty
-    vscodium
-
-    # Shell utilities
-    fish
-    wget
-    fastfetch
-    btop
-    python314
-
-    # Hyprland ecosystem
-    quickshell
-    rofi
-    hyprpaper
-    hyprlauncher
-    cava
-    waybar
-
-    # Applications
-    obs-studio
-    vesktop
-  ];
-
-  fonts.packages = with pkgs; [
-     nerd-fonts.jetbrains-mono
-  ];
-
 
   # Security and services
   nixpkgs.config.allowUnfree = true;
@@ -147,7 +99,7 @@
 
   # Swap
   swapDevices = [{
-  	device = "/swapfile";
- 	size = 16 * 1024; # 16 GiB, in MiB
+    device = "/swapfile";
+    size = 16 * 1024; # 16 GiB, in MiB
   }];
 }

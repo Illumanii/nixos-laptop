@@ -46,7 +46,13 @@
     nerd-fonts.jetbrains-mono
   ];
 
-  programs.fish.enable = true;
+  programs.fish = {
+    enable = true;
+
+    shellAliases = {
+      copy-nix = "sudo cp -r /home/imani/nixconfig/. /etc/nixos/";
+    };
+  }
   fonts.fontconfig.enable = true;
 
   programs.home-manager.enable = true;

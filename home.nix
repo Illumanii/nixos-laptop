@@ -54,6 +54,7 @@
     };
   };
   fonts.fontconfig.enable = true;
+  programs.flatpak.enable = true;
 
   programs.home-manager.enable = true;
 }

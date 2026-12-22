@@ -9,7 +9,6 @@
 
   home.packages = with pkgs; [
     # Development
-    gcc
     clang
     clang-tools
     git

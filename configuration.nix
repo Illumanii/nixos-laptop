@@ -87,6 +87,7 @@
   programs = {
     firefox.enable = true;
     fish.enable = true;
+    flatpak.enable = true;
   };
 
   # Security and services

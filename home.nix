@@ -23,12 +23,20 @@
     kitty
     vscodium
     kdePackages.kate
+    kdePackages.kdenlive
+    krita
+    vlc
+    obsidian
+    gimp
 
     # Shell utilities
     wget
     fastfetch
     btop
     python314
+    love
+    rustc
+    cargo
 
     # Hyprland ecosystem
     quickshell
@@ -41,9 +49,16 @@
     # Applications
     obs-studio
     vesktop
+    audacity
 
     # Fonts
     nerd-fonts.jetbrains-mono
+
+    # Games
+    steam
+    prismlauncher
+    olympus
+    
   ];
 
   programs.fish = {

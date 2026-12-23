@@ -1,6 +1,11 @@
-{ config, pkgs, ... }:
+
+{ config, pkgs, serpantinum, ... }:
 
 {
+  imports = [
+    serpantinum.homeManagerModules.default
+  ];
+
   home.username = "imani";
   home.homeDirectory = "/home/imani";
 
@@ -63,6 +68,13 @@
     olympus
   ];
 
+  # Serpantinum
+  programs.serpantinum = {
+    enable = true;
+    systemd.enable = true;
+  };
+
+  # Fish shell
   programs.fish = {
     enable = true;
 
@@ -70,6 +82,7 @@
       copy-nix = "sudo cp -r /home/imani/nixconfig/. /etc/nixos/";
     };
   };
+
   fonts.fontconfig.enable = true;
 
   programs.home-manager.enable = true;

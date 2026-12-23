@@ -42,9 +42,12 @@
     quickshell
     rofi
     hyprpaper
+    hyprshot
     hyprlauncher
     cava
     waybar
+    swaybg
+    wl-clipboard
 
     # Applications
     obs-studio
@@ -58,7 +61,6 @@
     steam
     prismlauncher
     olympus
-    
   ];
 
   programs.fish = {

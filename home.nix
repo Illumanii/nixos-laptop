@@ -1,11 +1,6 @@
-
-{ config, pkgs, serpantinum, ... }:
+{ config, pkgs, ... }:
 
 {
-  imports = [
-    serpantinum.homeManagerModules.default
-  ];
-
   home.username = "imani";
   home.homeDirectory = "/home/imani";
 
@@ -67,12 +62,6 @@
     prismlauncher
     olympus
   ];
-
-  # Serpantinum
-  programs.serpantinum = {
-    enable = true;
-    systemd.enable = true;
-  };
 
   # Fish shell
   programs.fish = {

@@ -104,4 +104,9 @@
     device = "/swapfile";
     size = 16 * 1024; # 16 GiB, in MiB
   }];
+  
+  nix.settings.experimental-features = [
+    "nix-command"
+    "flakes"
+  ];
 }

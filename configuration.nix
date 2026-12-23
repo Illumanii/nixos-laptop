@@ -57,8 +57,6 @@
     xwayland.enable = true;
   };
 
-  programs.serpantinum.enable = true;
-
   environment.sessionVariables.NIXOS_OZONE_WL = "1";
 
   # Hardware and peripherals
@@ -106,7 +104,7 @@
     device = "/swapfile";
     size = 16 * 1024; # 16 GiB, in MiB
   }];
-  
+
   nix.settings.experimental-features = [
     "nix-command"
     "flakes"

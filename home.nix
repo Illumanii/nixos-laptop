@@ -79,7 +79,7 @@
 
     shellAliases = {
       copy-nix = "sudo cp -r /home/imani/nixconfig/. /etc/nixos/";
-      fetch = "home/imani/fetch/fetch";
+      fetch = "/home/imani/fetch/fetch";
     };
   };
 

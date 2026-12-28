@@ -19,7 +19,8 @@
     tree
     lavat
     luau
-    luau-lsp    
+    luau-lsp
+    unzip    
 
     # Editors and terminals
     vim

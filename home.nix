@@ -63,6 +63,8 @@
 
     # Fonts
     nerd-fonts.jetbrains-mono
+    nerd-fonts.iosevka
+    nerd-fonts.googlesanscode
 
     # Games
     steam

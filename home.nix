@@ -16,6 +16,7 @@
     cmake
     ninja
     gdb
+    tree
 
     # Editors and terminals
     vim
@@ -28,6 +29,7 @@
     vlc
     obsidian
     gimp
+    proton-vpn
 
     # Shell utilities
     wget

@@ -17,6 +17,9 @@
     ninja
     gdb
     tree
+    lavat
+    luau
+    luau-lsp    
 
     # Editors and terminals
     vim
@@ -55,6 +58,8 @@
     obs-studio
     vesktop
     audacity
+    zed-editor
+    zed-discord-presence
 
     # Fonts
     nerd-fonts.jetbrains-mono

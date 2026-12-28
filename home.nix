@@ -43,6 +43,7 @@
     love
     rustc
     cargo
+    cmatrix
 
     # Hyprland ecosystem
     quickshell

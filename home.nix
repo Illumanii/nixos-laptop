@@ -55,6 +55,7 @@
     waybar
     swaybg
     wl-clipboard
+    pavucontrol
 
     # Applications
     obs-studio

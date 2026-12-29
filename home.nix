@@ -52,6 +52,7 @@
     hyprshot
     hyprlauncher
     cava
+    brightnessctl
     waybar
     swaybg
     wl-clipboard

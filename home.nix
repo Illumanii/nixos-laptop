@@ -44,6 +44,11 @@
     rustc
     cargo
     cmatrix
+    yazi
+    lazygit
+    pipes
+    tty-clock
+    glow
 
     # Hyprland ecosystem
     quickshell

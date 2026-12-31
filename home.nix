@@ -49,6 +49,7 @@
     pipes
     tty-clock
     glow
+    meson
 
     # Hyprland ecosystem
     quickshell

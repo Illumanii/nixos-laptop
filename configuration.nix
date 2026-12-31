@@ -76,6 +76,18 @@
     binfmt = true;
   };
 
+  programs.nix-ld = {
+    enable = true;
+
+    libraries = with pkgs; [
+      stdenv.cc.cc
+      zlib
+      openssl
+      curl
+      glibc
+    ];
+  };
+
   services.pulseaudio.enable = false;
   security.rtkit.enable = true;
 

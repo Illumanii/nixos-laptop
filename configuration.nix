@@ -114,7 +114,7 @@
   services.openssh.enable = true;
 
   # System version
-  system.stateVersion = "26.05";
+  system.stateVersion = "26.11";
 
   # Swap
   swapDevices = [{

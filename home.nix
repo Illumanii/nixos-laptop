@@ -12,6 +12,7 @@
     clang
     clang-tools
     git
+    github-cli
     gnumake
     cmake
     ninja
